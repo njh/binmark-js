@@ -8,8 +8,19 @@ function updateOutput () {
   const input = inputElement.value
 
   try {
-    const result = binmark.parseToHex(input)
-    outputElement.innerText = result
+    const bytes = binmark.parse(input)
+    let table = '<table><tbody>'
+    for (let i = 0; i < bytes.length; i += 16) {
+      const row = bytes.slice(i, i + 16)
+      const offset = i.toString(16).padStart(4, '0')
+      table += '<tr>'
+      table += `<th class="line-number" data-line-number="${offset}"></th>`
+      table += '<td>' + row.map(b => b.toString(16).padStart(2, '0')).join(' ') + '</td>'
+      table += '</tr>'
+    }
+    table += '</tbody></table>'
+
+    outputElement.innerHTML = table
     errorElement.innerText = ''
   } catch (error) {
     console.log(error)

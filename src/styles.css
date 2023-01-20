@@ -32,6 +32,7 @@ h2 { font-weight: bold; font-size: 1em }
 .code
 {
 	font-family: "IBM Plex Mono",Consolas,Courier,monospace;
+	font-size: 0.9rem;
 	height: 15rem;
 	width: 100%;
 	background-color: white;
@@ -42,6 +43,21 @@ h2 { font-weight: bold; font-size: 1em }
     padding: 10px;
     overflow: auto;
     outline: none;
+}
+
+.line-number {
+   font-style: bold;
+   padding-right: 20px;
+   vertical-align: top
+}
+
+.line-number::before {
+  content: attr(data-line-number);
+}
+
+#output table
+{
+    border-collapse: collapse;
 }
 
 #error
