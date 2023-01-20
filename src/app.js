@@ -22,6 +22,7 @@ function updateOutput () {
 
     outputElement.innerHTML = table
     errorElement.innerText = ''
+    document.getElementById('bytes').innerText = bytes.length + ' bytes'
   } catch (error) {
     console.log(error)
     errorElement.innerText = error
