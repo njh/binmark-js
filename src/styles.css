@@ -55,24 +55,23 @@ h2 { font-weight: bold; font-size: 1em }
   content: attr(data-line-number);
 }
 
-#output table
-{
+#output table {
     border-collapse: collapse;
 }
 
 #bytes
 {
-	float: right;
-	text-align: right;
-	font-family: "Geneva", "Open Sans", sans-serif;
-	font-size: 0.75rem;
-	font-style: italic;
+    float: right;
+    text-align: right;
+    font-family: "Geneva", "Open Sans", sans-serif;
+    font-size: 0.75rem;
+    font-style: italic;
 }
 
 #error
 {
-	font-weight: bold;
-	padding-left: 25px;
+    font-weight: bold;
+    padding-left: 25px;
 }
 
 textarea
