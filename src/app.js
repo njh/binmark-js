@@ -1,8 +1,10 @@
-import binmark from 'binmark'
+import * as binmark from 'binmark'
+//import { Blob } from 'buffer'
 
 const inputElement = document.getElementById('input')
 const outputElement = document.getElementById('output')
 const errorElement = document.getElementById('error')
+const downloadButton = document.getElementById('output-download')
 
 function updateOutput () {
   const input = inputElement.value
@@ -23,11 +25,36 @@ function updateOutput () {
     outputElement.innerHTML = table
     errorElement.innerText = ''
     document.getElementById('bytes').innerText = bytes.length + ' bytes'
+    downloadButton.disabled = false
   } catch (error) {
-    console.log(error)
     errorElement.innerText = error
+    downloadButton.disabled = true
   }
 }
+
+function bufferToURL (buffer) {
+  return URL.createObjectURL(
+    new Blob([buffer], { type: 'application/octet-stream' })
+  )
+}
+
+function downloadOutput () {
+  try {
+    const input = inputElement.value
+    const output = binmark.parseToBuffer(input)
+    const element = document.createElement('a')
+    element.setAttribute('href', bufferToURL(output))
+    element.setAttribute('download', 'binmark-output.bin')
+    element.style.display = 'none'
+
+    document.body.appendChild(element)
+    element.click()
+    document.body.removeChild(element)
+  } catch (error) {
+    window.alert('Failed to create download: ' + error)
+  }
+}
+downloadButton.addEventListener('click', downloadOutput)
 
 let debounceTimer = null
 inputElement.addEventListener('input', (event) => {
