@@ -52,6 +52,57 @@
     </div>
   </div>
 
+  
+  <div class="pure-u-1">
+      <div class="panel">
+        <div class="panel-title">
+          <h2>Formatting Help</h2>
+        </div>
+        <div id="help" class="panel-body">
+			The following markup characters are supported: 
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Character</th>
+						<th>Description</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>0-9 and a-f</td>
+						<td>A byte as hexadecimal. Must be two characters long.</td>
+					</tr>
+					<tr>
+						<td>Whitespace</td>
+						<td>Ignored</td>
+					</tr>
+					<tr>
+						<td>Colon or Dash</td>
+						<td>Ignored - useful for improving readability</td>
+					</tr>
+					<tr>
+						<td>.nnn</td>
+						<td>A 8-bit decimal integer</td>
+					</tr>
+					<tr>
+						<td>""</td>
+						<td>A string of ASCII characters</td>
+					</tr>
+					<tr>
+						<td>#</td>
+						<td>The start of a comment - the rest of the line is ignored</td>
+					</tr>
+					<tr>
+						<td>\</td>
+						<td>Escape sequences (\0 \a \b \f \n \r \t \v)</td>
+					</tr>
+				</tbody>
+			</table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./app.js" type="module"></script>
 </body>
 
