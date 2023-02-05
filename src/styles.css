@@ -21,7 +21,7 @@ h2 { font-weight: bold; font-size: 1em }
     overflow: hidden;
 }
 
-.panel .title
+.panel .panel-title
 {
     background-color: #F6F8FA;
     border-bottom: 1px #D9DEE3 solid;
@@ -29,24 +29,26 @@ h2 { font-weight: bold; font-size: 1em }
     margin: 0;
 }
 
-.code
+.panel .panel-body
 {
-	font-family: "IBM Plex Mono",Consolas,Courier,monospace;
-	font-size: 0.9rem;
-	height: 15rem;
-	width: 100%;
-	background-color: white;
-
-	box-sizing: border-box;
-
+    width: 100%;
+    background-color: white;
+    box-sizing: border-box;
     border: none;
     padding: 10px;
     overflow: auto;
     outline: none;
 }
 
-.line-number
+.code
 {
+    font-family: "IBM Plex Mono",Consolas,Courier,monospace;
+    font-size: 0.8rem;
+    height: 16rem;
+    width: 100%;
+}
+
+.line-number {
     vertical-align: top;
 }
 
@@ -93,7 +95,7 @@ h2 { font-weight: bold; font-size: 1em }
 
 textarea
 {
-	box-sizing: border-box;
+    box-sizing: border-box;
     box-shadow: none;
 
     border: none;
