@@ -200,6 +200,23 @@ describe('testing parsing to an array of integers', () => {
   })
 })
 
+describe('parse error positions', () => {
+  test.each([
+    ['Z', 1, 1],
+    ['# comment\r\n  0Z', 2, 4],
+    ['00\r\rF', 3, 2],
+    ['.42 .Z', 1, 6],
+    ['00\n.', 2, 2],
+    ['.42 .256 ', 1, 5],
+    ['00\n  .-128', 2, 3],
+    ['00 \\400', 1, 4],
+    ['"a\nb\\q"', 2, 3],
+    ['\\n \\', 1, 5]
+  ])('reports the location in %j', (input, line, column) => {
+    expect(() => binmark.parse(input)).toThrow(`at line ${line}, column ${column}`)
+  })
+})
+
 describe('testing parsing binmark to a hex string', () => {
   test('parsing two numbers in hex separated with default', () => {
     expect(binmark.parseToHex('10 02')).toEqual('10 02')

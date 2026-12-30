@@ -42,6 +42,9 @@ The resulting hexadecimal would be:
 API
 ---
 
+Parse errors include a one-based line and column. For example, `parse('00\n0Z')`
+throws `got non-hex digit after hex digit: Z at line 2, column 2`.
+
 `parse(input: string): number[]`  
 Parses binmark text and returns the output as an array of byte values (`0-255`).
 

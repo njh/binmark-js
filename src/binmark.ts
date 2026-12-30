@@ -1,15 +1,26 @@
 import { Buffer } from 'buffer'
 
-class ParseState {
+interface ParseState {
   pos: number
-  line: number
-  col: number
+}
 
-  constructor () {
-    this.pos = 0
-    this.line = 1
-    this.col = 1
+function parseError (input: string, pos: number, message: string): Error {
+  // Only scan for line breaks when parsing fails.
+  let line = 1
+  let column = 1
+  for (let i = 0; i < pos; i++) {
+    if (input[i] === '\r' || input[i] === '\n') {
+      if (input[i] === '\r' && input[i + 1] === '\n') {
+        i++
+      }
+      line++
+      column = 1
+    } else {
+      column++
+    }
   }
+
+  return new Error(`${message} at line ${line}, column ${column}`)
 }
 
 function escapeToHex (chr: string): number | undefined {
@@ -66,15 +77,16 @@ function parseComment (input: string, state: ParseState): void {
 function parseHexValue (chr: string, input: string, state: ParseState): number {
   const chr2 = input[state.pos++]
   if (chr2 === undefined) {
-    throw new Error('missing second digit after hex character')
+    throw parseError(input, state.pos - 1, 'missing second digit after hex character')
   } else if (!isHexChar(chr2)) {
-    throw new Error('got non-hex digit after hex digit: ' + chr2)
+    throw parseError(input, state.pos - 1, 'got non-hex digit after hex digit: ' + chr2)
   }
 
   return (parseInt(chr, 16) << 4) + parseInt(chr2, 16)
 }
 
 function parseDecInteger (input: string, state: ParseState): number {
+  const start = state.pos - 1
   let digits = ''
 
   while (digits.length < 4) {
@@ -90,13 +102,13 @@ function parseDecInteger (input: string, state: ParseState): number {
   }
 
   if (digits.length < 1) {
-    throw new Error('no valid characters after start of 8-bit integer')
+    throw parseError(input, state.pos, 'no valid characters after start of 8-bit integer')
   } else {
     const int = parseInt(digits)
     if (int < -127) {
-      throw new Error(`8-bit integer is less than -127: ${int}`)
+      throw parseError(input, start, `8-bit integer is less than -127: ${int}`)
     } else if (int > 255) {
-      throw new Error(`8-bit integer is greater than 255: ${int}`)
+      throw parseError(input, start, `8-bit integer is greater than 255: ${int}`)
     } else {
       return int & 0xff
     }
@@ -104,6 +116,7 @@ function parseDecInteger (input: string, state: ParseState): number {
 }
 
 function parseOctalEscape (chr: string, input: string, state: ParseState): number {
+  const start = state.pos - 2
   let digits = chr
 
   while (digits.length < 3) {
@@ -118,7 +131,7 @@ function parseOctalEscape (chr: string, input: string, state: ParseState): numbe
 
   const int = parseInt(digits, 8)
   if (int > 0xff) {
-    throw new Error(`octal escape sequence is greater than 255: \\${digits}`)
+    throw parseError(input, start, `octal escape sequence is greater than 255: \\${digits}`)
   }
 
   return int
@@ -127,13 +140,13 @@ function parseOctalEscape (chr: string, input: string, state: ParseState): numbe
 function parseEscape (input: string, state: ParseState): number {
   const chr = input[state.pos++]
   if (chr === undefined) {
-    throw new Error('missing character after escape')
+    throw parseError(input, state.pos - 1, 'missing character after escape')
   } else if (isOctalChar(chr)) {
     return parseOctalEscape(chr, input, state)
   } else {
     const escaped = escapeToHex(chr)
     if (escaped === undefined) {
-      throw new Error('invalid escape sequence: ' + chr)
+      throw parseError(input, state.pos - 1, 'invalid escape sequence: ' + chr)
     } else {
       return escaped
     }
@@ -159,7 +172,7 @@ function parseString (input: string, state: ParseState): number[] {
 
 export function parse (input: string): number[] {
   const output: number[] = []
-  const state = new ParseState()
+  const state: ParseState = { pos: 0 }
 
   while (state.pos < input.length) {
     const chr = input[state.pos++]
@@ -182,7 +195,7 @@ export function parse (input: string): number[] {
       // Escape
       output.push(parseEscape(input, state))
     } else {
-      throw new Error('unrecognised character in input: ' + chr)
+      throw parseError(input, state.pos - 1, 'unrecognised character in input: ' + chr)
     }
   }
 
