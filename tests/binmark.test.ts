@@ -90,8 +90,8 @@ describe('testing parsing to an array of integers', () => {
     })
 
     test('parsing negative numbers (two\'s complement)', () => {
-      expect(binmark.parse('.-1 .-2 .-127')).toEqual([
-        0xff, 0xfe, 0x81
+      expect(binmark.parse('.-1 .-2 .-127 .-128')).toEqual([
+        0xff, 0xfe, 0x81, 0x80
       ])
     })
 
@@ -113,10 +113,10 @@ describe('testing parsing to an array of integers', () => {
       }).toThrow('8-bit integer is greater than 255: 256')
     })
 
-    test('parsing a number that is less than -127', () => {
+    test('parsing a number that is less than -128', () => {
       expect(() => {
-        binmark.parse('.-128')
-      }).toThrow('8-bit integer is less than -127: -128')
+        binmark.parse('.-129')
+      }).toThrow('8-bit integer is less than -128: -129')
     })
   })
 

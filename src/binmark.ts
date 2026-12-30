@@ -93,8 +93,8 @@ function parseDecInteger (input: string, state: ParseState): number {
     throw new Error('no valid characters after start of 8-bit integer')
   } else {
     const int = parseInt(digits)
-    if (int < -127) {
-      throw new Error(`8-bit integer is less than -127: ${int}`)
+    if (int < -128) {
+      throw new Error(`8-bit integer is less than -128: ${int}`)
     } else if (int > 255) {
       throw new Error(`8-bit integer is greater than 255: ${int}`)
     } else {
