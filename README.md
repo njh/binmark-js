@@ -54,8 +54,8 @@ Parses binmark text and returns a comma-separated hex list as a string like `0x3
 `parseToBuffer(input: string): Buffer`  
 Parses binmark text and returns a Node.js `Buffer`.
 
-`parseToUint8Array(input: string): Uint8Array`\
-Parses binmark text and returns a plain `Uint8Array`.
+`parseToUint8Array(input: string): Uint8Array<ArrayBuffer>`\
+Parses binmark text and returns a plain `Uint8Array`, which can be passed directly to web APIs such as `Blob` and `fetch`.
 
 Default export: `parse`.
 

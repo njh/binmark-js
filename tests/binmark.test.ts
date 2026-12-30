@@ -223,6 +223,11 @@ describe('testing parsing binmark to a Uint8Array', () => {
     expect(bytes).toEqual(new Uint8Array([0, 65, 128, 255]))
   })
 
+  test('can be passed to web APIs without a cast', async () => {
+    const blob = new Blob([binmark.parseToUint8Array('01 02 FF')])
+    expect(Array.from(new Uint8Array(await blob.arrayBuffer()))).toEqual([0x01, 0x02, 0xFF])
+  })
+
   test('returns an empty array for empty input', () => {
     expect(binmark.parseToUint8Array('')).toEqual(new Uint8Array(0))
   })
