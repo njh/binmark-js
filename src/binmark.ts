@@ -205,6 +205,10 @@ export function parseToCommaHex (input: string): string {
   return array.map(i => '0x' + i.toString(16).padStart(2, '0')).join(', ')
 }
 
+export function parseToUint8Array (input: string): Uint8Array {
+  return new Uint8Array(parse(input))
+}
+
 export function parseToBuffer (input: string): Buffer {
   const array = parse(input)
   return Buffer.from(array)

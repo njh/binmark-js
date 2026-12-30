@@ -216,6 +216,22 @@ describe('testing parsing binmark to comma separated hex', () => {
   })
 })
 
+describe('testing parsing binmark to a Uint8Array', () => {
+  test('returns a plain Uint8Array for mixed input', () => {
+    const bytes = binmark.parseToUint8Array('00 "A" .128 FF')
+    expect(bytes.constructor).toBe(Uint8Array)
+    expect(bytes).toEqual(new Uint8Array([0, 65, 128, 255]))
+  })
+
+  test('returns an empty array for empty input', () => {
+    expect(binmark.parseToUint8Array('')).toEqual(new Uint8Array(0))
+  })
+
+  test('rejects invalid byte values', () => {
+    expect(() => binmark.parseToUint8Array('.256')).toThrow('8-bit integer is greater than 255: 256')
+  })
+})
+
 describe('testing parsing binmark to a Buffer object', () => {
   test('parsing three numbers in hex separated with a space', () => {
     const bytes = Buffer.from([0x01, 0x02, 0xFF])
