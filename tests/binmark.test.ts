@@ -150,7 +150,13 @@ describe('testing parsing to an array of integers', () => {
     })
 
     test('parsing a string with no contents', () => {
-      expect(binmark.parse('01"')).toEqual([0x01])
+      expect(binmark.parse('01 "" 02')).toEqual([0x01, 0x02])
+    })
+
+    test.each(['01"', '01 "AB', '"AB\\"'])('parsing a string with no closing quote: %s', (input) => {
+      expect(() => {
+        binmark.parse(input)
+      }).toThrow('string is missing a closing quote')
     })
   })
 

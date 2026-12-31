@@ -144,7 +144,9 @@ function parseString (input: string, state: ParseState): number[] {
 
   while (true) {
     const chr = input[state.pos++]
-    if (chr === undefined || chr === '"') {
+    if (chr === undefined) {
+      throw new Error('string is missing a closing quote')
+    } else if (chr === '"') {
       break
     } else if (chr === '\\') {
       output.push(parseEscape(input, state))
