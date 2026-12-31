@@ -56,7 +56,7 @@ function isOctalChar (c: string): boolean {
 function isHexChar (c: string): boolean {
   const code = c.charCodeAt(0)
   return (code >= 0x41 && code <= 0x46) || // A-F
-         (code >= 0x61 && code <= 0x66) || // a-F
+         (code >= 0x61 && code <= 0x66) || // a-f
          (code >= 0x30 && code <= 0x39) // 0-9
 }
 
