@@ -24,6 +24,56 @@ This is only a summary. See [GRAMMAR.md](https://github.com/njh/binmark/blob/mai
 for the authoritative definition of the language.
 
 
+Installation
+------------
+
+    npm install binmark
+
+TypeScript type definitions are included.
+
+
+Getting Started
+---------------
+
+A template literal is a good way to describe some binary data in the middle of your code:
+
+```js
+import { parseToBuffer } from 'binmark'
+
+const packet = parseToBuffer(String.raw`
+  cd7b       # UDP Source Port
+  0035       # UDP Destination Port
+  00 .14     # Length (14 bytes)
+  0000       # Checksum (not used)
+  "Hello\n"  # Payload
+`)
+
+console.log(packet)  // <Buffer cd 7b 00 35 00 0e 00 00 48 65 6c 6c 6f 0a>
+```
+
+The `String.raw` stops JavaScript from processing the backslashes, so that escape
+sequences like `\n` and `\043` are left for _binmark_ to deal with.
+
+To keep the binary data in a separate file, read it in as text first:
+
+```js
+import { readFileSync } from 'fs'
+import { parseToHex } from 'binmark'
+
+const text = readFileSync('tests/fixtures/mqtt_publish.bm', 'utf8')
+
+console.log(parseToHex(text))  // 30 11 00 04 74 65 73 74 68 65 6c 6c 6f 20 77 6f 72 6c 64
+```
+
+If you are using CommonJS, replace the `import` with `require`:
+
+```js
+const { parseToHex } = require('binmark')
+```
+
+An `Error` is thrown if the input isn't valid. See [API](#api) for the other output formats.
+
+
 Example
 -------
 
