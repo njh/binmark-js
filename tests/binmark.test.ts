@@ -42,7 +42,7 @@ describe('testing parsing to an array of integers', () => {
       expect(binmark.parse('10\v\f02')).toEqual([0x10, 0x02])
     })
 
-    test('parsing newline characters and line feeds', () => {
+    test('parsing newlines and carriage returns', () => {
       expect(binmark.parse('01\n\n02\r\r03\r\n')).toEqual([
         0x01, 0x02, 0x03
       ])
@@ -193,7 +193,7 @@ describe('testing parsing to an array of integers', () => {
   })
 
   describe('escapes', () => {
-    test('parsing an null byte escape sequence', () => {
+    test('parsing a null byte escape sequence', () => {
       expect(binmark.parse('00 \\0 \\00 \\000')).toEqual([
         0x00, 0x00, 0x00, 0x00
       ])
@@ -251,7 +251,7 @@ describe('testing parsing to an array of integers', () => {
       }).toThrow('unrecognised character in input: G')
     })
 
-    test('parsing a string with a S in it', () => {
+    test('parsing a string with an S in it', () => {
       expect(() => {
         binmark.parse('01 02 S 03')
       }).toThrow('unrecognised character in input: S')
@@ -260,7 +260,7 @@ describe('testing parsing to an array of integers', () => {
 })
 
 describe('testing parsing binmark to a hex string', () => {
-  test('parsing two numbers in hex separated with default', () => {
+  test('parsing two numbers in hex separated with the default separator', () => {
     expect(binmark.parseToHex('10 02')).toEqual('10 02')
   })
 
@@ -269,7 +269,7 @@ describe('testing parsing binmark to a hex string', () => {
   })
 })
 
-describe('testing parsing binmark to comma separated hex', () => {
+describe('testing parsing binmark to comma-separated hex', () => {
   test('parsing three numbers in hex separated with a space', () => {
     expect(binmark.parseToCommaHex('01 02 FF')).toEqual('0x01, 0x02, 0xff')
   })
