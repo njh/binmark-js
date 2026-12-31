@@ -31,6 +31,15 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Build package
+        run: npx tsc
+
+      - name: Test loading package using import
+        run: node tests/import.mjs
+
+      - name: Test loading package using require
+        run: node tests/require.cjs
+
       - name: Run ts-standard
         if: matrix.node-version == 26
         run: npx ts-standard
