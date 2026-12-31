@@ -20,6 +20,9 @@ The following characters are supported:
 | #             | The start of a comment - the rest of the line is ignored       |
 | \             | Escape sequences (\0 \a \b \f \n \r \t \v and octal like \043) |
 
+This is only a summary. See [GRAMMAR.md](https://github.com/njh/binmark/blob/main/GRAMMAR.md)
+for the authoritative definition of the language.
+
 
 Example
 -------
