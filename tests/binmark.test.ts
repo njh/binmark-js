@@ -153,10 +153,20 @@ describe('testing parsing to an array of integers', () => {
       expect(binmark.parse('01 "" 02')).toEqual([0x01, 0x02])
     })
 
+    test('parsing a string containing the first and last ASCII characters', () => {
+      expect(binmark.parse('"\x00\x7f"')).toEqual([0x00, 0x7f])
+    })
+
     test.each(['01"', '01 "AB', '"AB\\"'])('parsing a string with no closing quote: %s', (input) => {
       expect(() => {
         binmark.parse(input)
       }).toThrow('string is missing a closing quote')
+    })
+
+    test.each(['\x80', 'é', '☕', '😀'])('parsing a string with a non-ASCII character in it: %s', (chr) => {
+      expect(() => {
+        binmark.parse(`"caf${chr}" 02`)
+      }).toThrow(new Error(`non-ASCII character in string: ${chr}`))
     })
   })
 

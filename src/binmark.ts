@@ -39,6 +39,10 @@ function isSpace (c: string): boolean {
         c === '\v'
 }
 
+function isAscii (c: string): boolean {
+  return c.charCodeAt(0) <= 0x7F
+}
+
 function isDecimalChar (c: string): boolean {
   const code = c.charCodeAt(0)
   return (code >= 0x30 && code <= 0x39)
@@ -150,6 +154,10 @@ function parseString (input: string, state: ParseState): number[] {
       break
     } else if (chr === '\\') {
       output.push(parseEscape(input, state))
+    } else if (!isAscii(chr)) {
+      // Get the whole character, if it is a surrogate pair
+      const codePoint = input.codePointAt(state.pos - 1) as number
+      throw new Error('non-ASCII character in string: ' + String.fromCodePoint(codePoint))
     } else {
       output.push(chr.charCodeAt(0))
     }
