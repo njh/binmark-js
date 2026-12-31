@@ -188,7 +188,7 @@ describe('testing parsing to an array of integers', () => {
     test.each(['\x80', 'é', '☕', '😀'])('parsing a string with a non-ASCII character in it: %s', (chr) => {
       expect(() => {
         binmark.parse(`"caf${chr}" 02`)
-      }).toThrow(new Error(`non-ASCII character in string: ${chr}`))
+      }).toThrow(new Error(`non-ASCII character in string: ${chr} at line 1, column 5`))
     })
   })
 
@@ -256,6 +256,29 @@ describe('testing parsing to an array of integers', () => {
         binmark.parse('01 02 S 03')
       }).toThrow('unrecognised character in input: S')
     })
+  })
+})
+
+describe('parse error positions', () => {
+  test.each([
+    ['Z', 1, 1],
+    ['# comment\r\n  0Z', 2, 4],
+    ['00\r\rF', 3, 2],
+    ['.42 .Z', 1, 6],
+    ['00\n.', 2, 2],
+    ['.42 .256 ', 1, 5],
+    ['00\n  .-129', 2, 3],
+    ['.1-.-', 1, 6],
+    ['00 .--1', 1, 6],
+    ['00 \\400', 1, 4],
+    ['"a\nb\\q"', 2, 3],
+    ['\\n \\', 1, 5],
+    ['01\n02 "AB\n03\n', 2, 4],
+    ['"one\ntwo" G', 2, 6],
+    ['# Café ☕\n"café"', 2, 5],
+    ['01 "😀"', 1, 5]
+  ])('reports the location in %j', (input, line, column) => {
+    expect(() => binmark.parse(input)).toThrow(`at line ${line}, column ${column}`)
   })
 })
 
