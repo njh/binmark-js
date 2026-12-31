@@ -90,9 +90,27 @@ describe('testing parsing to an array of integers', () => {
       ])
     })
 
-    test('parsing a number with no valid characters', () => {
+    test('parsing numbers with leading zeros', () => {
+      expect(binmark.parse('.007 .-0001 .000000000255')).toEqual([
+        0x07, 0xff, 0xff
+      ])
+    })
+
+    test('parsing numbers followed by a dash', () => {
+      expect(binmark.parse('.1-02 .10-20 .-1-99 .1--02 .-128-')).toEqual([
+        0x01, 0x02, 0x0a, 0x20, 0xff, 0x99, 0x01, 0x02, 0x80
+      ])
+    })
+
+    test('parsing a number followed by something that isn\'t a digit', () => {
+      expect(binmark.parse('.65FF .65"A" .65\\101 .65#')).toEqual([
+        0x41, 0xff, 0x41, 0x41, 0x41, 0x41, 0x41
+      ])
+    })
+
+    test.each(['.', '.Z', '.-', '.- 1', '.--1'])('parsing a number with no digits: %s', (input) => {
       expect(() => {
-        binmark.parse('.Z')
+        binmark.parse(input)
       }).toThrow('no valid characters after start of 8-bit integer')
     })
 
@@ -100,6 +118,12 @@ describe('testing parsing to an array of integers', () => {
       expect(() => {
         binmark.parse('.256')
       }).toThrow('8-bit integer is greater than 255: 256')
+    })
+
+    test('parsing a number that is greater than 255 because of the digits after it', () => {
+      expect(() => {
+        binmark.parse('.1020')
+      }).toThrow('8-bit integer is greater than 255: 1020')
     })
 
     test('parsing a number that is less than -128', () => {

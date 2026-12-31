@@ -75,24 +75,23 @@ function parseHexValue (chr: string, input: string, state: ParseState): number {
 }
 
 function parseDecInteger (input: string, state: ParseState): number {
+  let sign = ''
   let digits = ''
 
-  while (digits.length < 4) {
-    const chr = input[state.pos++]
-    // FIXME: handle EOF better?
-    // FIXME: handle - better (not mid-number)
-    if (chr !== undefined && (isDecimalChar(chr) || chr === '-')) {
-      digits += chr
-    } else {
-      state.pos--
-      break
-    }
+  // A dash is only a minus sign straight after the dot
+  if (input[state.pos] === '-') {
+    sign = '-'
+    state.pos++
+  }
+
+  while (state.pos < input.length && isDecimalChar(input[state.pos])) {
+    digits += input[state.pos++]
   }
 
   if (digits.length < 1) {
     throw new Error('no valid characters after start of 8-bit integer')
   } else {
-    const int = parseInt(digits)
+    const int = parseInt(sign + digits, 10)
     if (int < -128) {
       throw new Error(`8-bit integer is less than -128: ${int}`)
     } else if (int > 255) {
