@@ -1,23 +1,12 @@
 import * as binmark from '../src/binmark'
 import { resolve } from 'path'
-import { readFileSync } from 'fs'
+import { existsSync, readdirSync, readFileSync } from 'fs'
+
+const fixturesDir = resolve(__dirname, './fixtures')
 
 function readFixture (filename: string): string {
   // FIXME: could we do this asynchronously?
-  return readFileSync(
-    resolve(__dirname, './fixtures/' + filename),
-    'ascii'
-  )
-}
-
-function testFixture (name: string, descripton: string): void {
-  const bm = readFixture(`${name}.bm`)
-  const expected = readFixture(`${name}.expect`)
-
-  test(descripton, () => {
-    const result = binmark.parseToHex(bm)
-    expect(result).toEqual(expected)
-  })
+  return readFileSync(resolve(fixturesDir, filename), 'utf8')
 }
 
 describe('testing parsing to an array of integers', () => {
@@ -181,8 +170,6 @@ describe('testing parsing to an array of integers', () => {
         binmark.parse('01 \\')
       }).toThrow('missing character after escape')
     })
-
-    testFixture('escapes', 'parsing all valid escape sequences')
   })
 
   describe('invalid characters', () => {
@@ -244,10 +231,21 @@ describe('testing parsing binmark to a Buffer object', () => {
   })
 })
 
-describe('more complex test cases from fixture files', () => {
-  testFixture('ipv4_dns_packet', 'IPv4 DNS packet')
-  testFixture('ipv6_udp_packet', 'IPv6 UDP packet')
-  testFixture('mqtt_connect', 'MQTT Connect packet')
-  testFixture('mqtt_publish', 'MQTT Publish packet')
-  testFixture('pgm_feep', 'Binary PGM Image file')
+// These are from https://github.com/njh/binmark/tree/main/tests
+describe('fixture files shared with the C version', () => {
+  const names = readdirSync(fixturesDir)
+    .filter(filename => filename.endsWith('.bm'))
+    .map(filename => filename.slice(0, -3))
+
+  test.each(names)('%s', (name) => {
+    const bm = readFixture(`${name}.bm`)
+
+    if (existsSync(resolve(fixturesDir, `${name}.error`))) {
+      // The wording of the error messages is different in the C version
+      expect(() => binmark.parse(bm)).toThrow()
+    } else {
+      const expected = readFixture(`${name}.expect`).replace(/\s/g, '')
+      expect(binmark.parseToHex(bm, '')).toEqual(expected)
+    }
+  })
 })
