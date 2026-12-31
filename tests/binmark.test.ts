@@ -38,6 +38,10 @@ describe('testing parsing to an array of integers', () => {
       expect(binmark.parse('10\t02')).toEqual([0x10, 0x02])
     })
 
+    test('parsing two hex numbers separated with a vertical tab and form feed', () => {
+      expect(binmark.parse('10\v\f02')).toEqual([0x10, 0x02])
+    })
+
     test('parsing newline characters and line feeds', () => {
       expect(binmark.parse('01\n\n02\r\r03\r\n')).toEqual([
         0x01, 0x02, 0x03
@@ -68,6 +72,14 @@ describe('testing parsing to an array of integers', () => {
 
     test('a line containing a comment followed by some hex', () => {
       expect(binmark.parse('# Hello World\nCAFE')).toEqual([0xCA, 0xFE])
+    })
+
+    test('a comment ended by a carriage return', () => {
+      expect(binmark.parse('# Hello World\rCAFE')).toEqual([0xCA, 0xFE])
+    })
+
+    test('a comment containing non-ASCII characters', () => {
+      expect(binmark.parse('# Café ☕\nCAFE')).toEqual([0xCA, 0xFE])
     })
   })
 
@@ -153,6 +165,12 @@ describe('testing parsing to an array of integers', () => {
       expect(binmark.parse('01 "" 02')).toEqual([0x01, 0x02])
     })
 
+    test('parsing a string containing characters that are special outside of a string', () => {
+      expect(binmark.parse('"#:-. \r\n"')).toEqual([
+        0x23, 0x3a, 0x2d, 0x2e, 0x20, 0x0d, 0x0a
+      ])
+    })
+
     test('parsing a string containing the first and last ASCII characters', () => {
       expect(binmark.parse('"\x00\x7f"')).toEqual([0x00, 0x7f])
     })
@@ -195,6 +213,16 @@ describe('testing parsing to an array of integers', () => {
       expect(binmark.parse('"A\\043B\\012"')).toEqual([
         0x41, 0x23, 0x42, 0x0a
       ])
+    })
+
+    test('parsing octal escapes that end before the third digit', () => {
+      expect(binmark.parse('\\1\\2 \\1.5 "\\128"')).toEqual([
+        0x01, 0x02, 0x01, 0x05, 0x0a, 0x38
+      ])
+    })
+
+    test('parsing an octal escape followed by another octal digit', () => {
+      expect(binmark.parse('\\04141')).toEqual([0x21, 0x41])
     })
 
     test('parsing an octal escape sequence greater than 255', () => {
