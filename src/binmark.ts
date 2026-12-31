@@ -186,7 +186,9 @@ export function parse (input: string): number[] {
       output.push(parseDecInteger(input, state))
     } else if (chr === '"') {
       // String
-      Array.prototype.push.apply(output, parseString(input, state))
+      for (const byte of parseString(input, state)) {
+        output.push(byte)
+      }
     } else if (chr === '\\') {
       // Escape
       output.push(parseEscape(input, state))

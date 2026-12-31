@@ -157,6 +157,10 @@ describe('testing parsing to an array of integers', () => {
       expect(binmark.parse('"\x00\x7f"')).toEqual([0x00, 0x7f])
     })
 
+    test('parsing a very long string', () => {
+      expect(binmark.parse('"' + 'A'.repeat(500000) + '"')).toHaveLength(500000)
+    })
+
     test.each(['01"', '01 "AB', '"AB\\"'])('parsing a string with no closing quote: %s', (input) => {
       expect(() => {
         binmark.parse(input)
