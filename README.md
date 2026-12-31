@@ -110,6 +110,8 @@ Other Languages
 ---------------
 
 * C/C++: https://github.com/njh/binmark
+* Python: https://github.com/njh/python-binmark
+* Ruby: https://github.com/njh/ruby-binmark
 
 
 License
