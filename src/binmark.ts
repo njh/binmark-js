@@ -20,7 +20,7 @@ function parseError (input: string, pos: number, message: string): Error {
     }
   }
 
-  return new Error(`${message} at line ${line}, column ${column}`)
+  return new Error(`${message} (line ${line}, column ${column})`)
 }
 
 function escapeToHex (chr: string): number | undefined {
