@@ -128,6 +128,9 @@ examplesElement.addEventListener('change', loadExample)
 // Display the result for the example that is already in the input box
 updateOutput()
 
+// After pressing Back, the browser restores the earlier input once this script has run
+window.addEventListener('pageshow', updateOutput)
+
 // Set focus on end of text
 const end = inputElement.value.length
 inputElement.setSelectionRange(end, end)
