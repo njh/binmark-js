@@ -135,9 +135,14 @@ textarea
 
 #error
 {
+    color: #B3261E;
     font-weight: bold;
     padding-left: calc(var(--gutter) + 5px);
 }
+
+/* When there is an error, fade the result because it is out of date */
+.panel:has([aria-invalid="true"]) { border-color: #B3261E; }
+.page:has([aria-invalid="true"]) #output { opacity: 0.4; }
 
 #implementations ul
 {
