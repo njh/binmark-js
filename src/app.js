@@ -27,7 +27,7 @@ function updateOutput () {
     outputElement.innerHTML = table
     errorElement.innerText = ''
     inputElement.setAttribute('aria-invalid', 'false')
-    document.getElementById('bytes').innerText = bytes.length + ' bytes'
+    document.getElementById('bytes').innerText = bytes.length + (bytes.length === 1 ? ' byte' : ' bytes')
     downloadButton.disabled = bytes.length === 0
   } catch (error) {
     // Keep displaying the last valid result, but don't allow it to be downloaded
