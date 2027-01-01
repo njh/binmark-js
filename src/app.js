@@ -24,10 +24,12 @@ function updateOutput () {
 
     outputElement.innerHTML = table
     errorElement.innerText = ''
+    inputElement.setAttribute('aria-invalid', 'false')
     document.getElementById('bytes').innerText = bytes.length + ' bytes'
     downloadButton.disabled = false
   } catch (error) {
     errorElement.innerText = error
+    inputElement.setAttribute('aria-invalid', 'true')
     downloadButton.disabled = true
   }
 }
