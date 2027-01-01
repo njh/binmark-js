@@ -58,10 +58,15 @@ h2 { font-size: 1em }
 
 .panel-title
 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     background-color: #F6F8FA;
     border-bottom: 1px #D9DEE3 solid;
     padding: 10px;
 }
+
+.panel-title h2 { margin-right: auto; }
 
 .panel-body
 {
@@ -113,13 +118,13 @@ textarea
     color: white;
     border: none;
     border-radius: 4px;
-    padding: 0.5em 1em;
+    padding: 0.4em 1em;
+    margin: -5px 0; /* so that it doesn't make the title bar taller */
     font: inherit;
+    font-size: 0.85rem;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
     background: #B35F1A;
     cursor: pointer;
-    float: right;
-    margin-right: var(--gutter);
 }
 
 .binmark-button:hover { background: #A15617; }
@@ -127,7 +132,6 @@ textarea
 
 #bytes
 {
-    float: right;
     font-family: "Geneva", "Open Sans", sans-serif;
     font-size: 0.75rem;
     font-style: italic;
@@ -137,6 +141,7 @@ textarea
 {
     color: #B3261E;
     font-weight: bold;
+    min-height: 1.15em; /* so that the page doesn't move when an error appears */
     padding-left: calc(var(--gutter) + 5px);
 }
 
