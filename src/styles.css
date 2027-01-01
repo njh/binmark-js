@@ -97,6 +97,7 @@ textarea
     margin: 0;
     border: none;
     line-height: inherit;
+    white-space: pre; /* long lines scroll sideways, instead of wrapping */
     resize: none; /*remove the resize handle on the bottom right*/
 }
 
