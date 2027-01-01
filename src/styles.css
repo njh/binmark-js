@@ -131,6 +131,13 @@ textarea
 .binmark-button:hover { background: #A15617; }
 .binmark-button:disabled { opacity: 0.4; pointer-events: none; }
 
+#examples
+{
+    margin: -5px 0; /* so that it doesn't make the title bar taller */
+    font: inherit;
+    font-size: 0.85rem;
+}
+
 #bytes
 {
     font-family: "Geneva", "Open Sans", sans-serif;
@@ -193,5 +200,5 @@ textarea
 /* Phones, either way up: iOS zooms in on inputs with text smaller than 16px */
 @media (max-width: 35.5em), (max-height: 30em)
 {
-    #input { font-size: 16px; }
+    #input, #examples { font-size: 16px; }
 }

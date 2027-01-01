@@ -1,9 +1,18 @@
 import * as binmark from 'binmark'
 
+const examplesElement = document.getElementById('examples')
 const inputElement = document.getElementById('input')
 const outputElement = document.getElementById('output')
 const errorElement = document.getElementById('error')
 const downloadButton = document.getElementById('output-download')
+
+const examples = {
+  'MQTT publish packet': new URL('./examples/mqtt_publish.bm', import.meta.url),
+  'MQTT connect packet': new URL('./examples/mqtt_connect.bm', import.meta.url),
+  'DNS response': new URL('./examples/ipv4_dns_packet.bm', import.meta.url),
+  'GIF image': new URL('./examples/3x5_gif_image.bm', import.meta.url),
+  'PGM image': new URL('./examples/pgm_feep.bm', import.meta.url)
+}
 
 // Parse the input and display the bytes as a table of hex, or display an error
 function updateOutput () {
@@ -89,6 +98,32 @@ inputElement.addEventListener('keydown', (event) => {
   }
   escapePressed = event.key === 'Escape'
 })
+
+for (const name of Object.keys(examples)) {
+  examplesElement.add(new window.Option(name))
+}
+
+// Fetch the chosen example and replace the input with it, in a way that can be undone
+async function loadExample () {
+  const url = examples[examplesElement.value]
+  examplesElement.selectedIndex = 0
+
+  try {
+    const response = await window.fetch(url)
+    if (!response.ok) {
+      throw new Error('HTTP status ' + response.status)
+    }
+    const text = await response.text()
+
+    inputElement.focus()
+    inputElement.select()
+    document.execCommand('insertText', false, text)
+    inputElement.scrollTop = 0
+  } catch (error) {
+    window.alert('Failed to load example: ' + error)
+  }
+}
+examplesElement.addEventListener('change', loadExample)
 
 // Display the result for the example that is already in the input box
 updateOutput()
