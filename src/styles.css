@@ -1,4 +1,4 @@
-:root { --gutter: 20px; }
+:root { --gutter: 15px; }
 
 body
 {
@@ -161,6 +161,15 @@ textarea
 }
 
 .table tbody tr:nth-child(odd) { background-color: #FAFAFA; }
+
+.footer
+{
+    padding: var(--gutter);
+    margin-top: 30px;
+    color: #506882;
+    font-size: 0.9rem;
+    text-align: center;
+}
 
 /* Tablets and phones: panels are stacked */
 @media (max-width: 63.99em)
