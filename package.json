@@ -11,9 +11,8 @@
     "binmark": "^2.0.0"
   },
   "devDependencies": {
-    "buffer": "^5.7.1",
     "parcel": "latest",
-    "standard": "^17.0.0"
+    "standard": "latest"
   },
   "overrides": {
     "@lezer/lr": "1.4.13"

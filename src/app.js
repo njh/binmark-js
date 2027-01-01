@@ -1,5 +1,4 @@
 import * as binmark from 'binmark'
-//import { Blob } from 'buffer'
 
 const inputElement = document.getElementById('input')
 const outputElement = document.getElementById('output')
