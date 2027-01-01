@@ -16,6 +16,9 @@
     "parcel": "latest",
     "standard": "^17.0.0"
   },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
+  },
   "targets": {
     "default": {
       "source": "./src/index.html",
