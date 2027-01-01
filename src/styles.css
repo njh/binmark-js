@@ -151,6 +151,7 @@ textarea
     color: #B3261E;
     font-weight: bold;
     min-height: 1.15em; /* so that the page doesn't move when an error appears */
+    margin: calc(var(--gutter) / -2) 0; /* overlaps the gap between the panels */
     padding-left: calc(var(--gutter) + 5px);
 }
 
