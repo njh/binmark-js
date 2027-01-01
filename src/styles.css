@@ -195,6 +195,7 @@ textarea
     :root { --gutter: 10px; }
     .page { grid-template-columns: 100%; }
     .code { height: max(10rem, 30vh); }
+    #output { height: auto; max-height: max(10rem, 30vh); } /* shrinks to fit the result */
 }
 
 /* Phones, either way up: iOS zooms in on inputs with text smaller than 16px */
