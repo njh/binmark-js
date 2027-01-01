@@ -5,12 +5,15 @@ const outputElement = document.getElementById('output')
 const errorElement = document.getElementById('error')
 const downloadButton = document.getElementById('output-download')
 
+// Parse the input and display the bytes as a table of hex, or display an error
 function updateOutput () {
   const input = inputElement.value
 
   try {
     const bytes = binmark.parse(input)
     let table = '<table><tbody>'
+
+    // Each row is the offset in hex, followed by up to 16 bytes
     for (let i = 0; i < bytes.length; i += 16) {
       const row = bytes.slice(i, i + 16)
       const offset = i.toString(16).padStart(4, '0')
@@ -27,18 +30,21 @@ function updateOutput () {
     document.getElementById('bytes').innerText = bytes.length + ' bytes'
     downloadButton.disabled = false
   } catch (error) {
+    // Keep displaying the last valid result, but don't allow it to be downloaded
     errorElement.innerText = error
     inputElement.setAttribute('aria-invalid', 'true')
     downloadButton.disabled = true
   }
 }
 
+// Create a temporary URL for the bytes, so that they can be downloaded
 function bufferToURL (buffer) {
   return URL.createObjectURL(
     new Blob([buffer], { type: 'application/octet-stream' })
   )
 }
 
+// Download the bytes as a file, by clicking on a hidden link
 function downloadOutput () {
   try {
     const input = inputElement.value
@@ -57,20 +63,21 @@ function downloadOutput () {
 }
 downloadButton.addEventListener('click', downloadOutput)
 
+// Wait until there has been no typing for 300ms before updating the output
 let debounceTimer = null
 inputElement.addEventListener('input', (event) => {
-  // Cancels the setTimeout method execution
+  // Still typing, so start waiting again
   if (debounceTimer) {
     clearTimeout(debounceTimer)
   }
 
-  // Executes the func after delay time
   debounceTimer = setTimeout(() => {
     debounceTimer = null
     updateOutput()
   }, 300)
 })
 
+// Display the result for the example that is already in the input box
 updateOutput()
 
 // Set focus on end of text
