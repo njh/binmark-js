@@ -3,14 +3,17 @@
 body
 {
     margin: 0;
-    font-family: sans-serif;
+    font-family: "Open Sans", Helvetica, sans-serif;
     line-height: 1.15;
+    background-color: #F0F2F5;
     -webkit-text-size-adjust: 100%; /* stops iOS enlarging text in landscape */
 }
 
-h1, h2, .slogan { font-family: "Open Sans", 'Helvetica', sans-serif; margin: 0 }
+h1, h2, .slogan { margin: 0 }
 h1 { font-size: 2em }
 h2 { font-size: 1em }
+
+a { color: #A15617; }
 
 :focus-visible
 {
@@ -53,6 +56,7 @@ h2 { font-size: 1em }
     border-radius: 6px;
     margin: var(--gutter);
     background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     overflow: hidden;
 }
 
@@ -71,6 +75,7 @@ h2 { font-size: 1em }
 .panel-body
 {
     font-size: 0.9rem;
+    line-height: 1.5;
     padding: 10px;
     overflow: auto;
 }
@@ -85,9 +90,9 @@ h2 { font-size: 1em }
 .code
 {
     font-family: "IBM Plex Mono",Consolas,Courier,monospace;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     box-sizing: border-box;
-    height: max(16rem, 50vh);
+    height: max(16rem, 40vh);
 }
 
 textarea
@@ -96,7 +101,6 @@ textarea
     width: 100%;
     margin: 0;
     border: none;
-    line-height: inherit;
     white-space: pre; /* long lines scroll sideways, instead of wrapping */
     resize: none; /*remove the resize handle on the bottom right*/
 }
@@ -109,7 +113,7 @@ textarea
 .line-number::before
 {
     content: attr(data-line-number);
-    padding-right: 20px;
+    padding-right: 15px;
     display: block;
     color: #506882;
     text-align: right;
@@ -124,7 +128,6 @@ textarea
     margin: -5px 0; /* so that it doesn't make the title bar taller */
     font: inherit;
     font-size: 0.85rem;
-    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
     background: #B35F1A;
     cursor: pointer;
 }
@@ -134,16 +137,19 @@ textarea
 
 #examples
 {
-    margin: -5px 0; /* so that it doesn't make the title bar taller */
+    border: 1px #B8C1CA solid;
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+    margin: -6px 0; /* so that it doesn't make the title bar taller */
+    background-color: white;
     font: inherit;
     font-size: 0.85rem;
 }
 
 #bytes
 {
-    font-family: "Geneva", "Open Sans", sans-serif;
-    font-size: 0.75rem;
-    font-style: italic;
+    font-size: 0.85rem;
+    color: #506882;
 }
 
 #error
@@ -163,24 +169,22 @@ textarea
 {
     margin: 0;
     padding-left: 1.5rem;
-    line-height: 1.5;
 }
 
 .table
 {
     border-collapse: collapse;
-    font-size: 0.8rem;
-    line-height: 1.5;
+    font-size: 0.85rem;
     margin-top: 10px;
+    text-align: left;
+    width: 100%;
 }
 
 .table th, .table td
 {
-    padding: 6px 13px;
-    border: 1px solid #d0d7de;
+    padding: 6px 20px 6px 0;
+    border-bottom: 1px solid #D9DEE3;
 }
-
-.table tbody tr:nth-child(odd) { background-color: #FAFAFA; }
 
 .footer
 {
