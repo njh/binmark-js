@@ -1,6 +1,22 @@
-h1, h2, h3, h4, h5, h6 { font-family: "Open Sans", 'Helvetica', sans-serif; margin: 0; padding: 0}
-h1 { font-weight: bolder; font-size: 2em }
-h2 { font-weight: bold; font-size: 1em }
+:root { --gutter: 20px; }
+
+body
+{
+    margin: 0;
+    font-family: sans-serif;
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%; /* stops iOS enlarging text in landscape */
+}
+
+h1, h2, .slogan { font-family: "Open Sans", 'Helvetica', sans-serif; margin: 0 }
+h1 { font-size: 2em }
+h2 { font-size: 1em }
+
+:focus-visible
+{
+    outline: 2px #005FCC solid;
+    outline-offset: 2px;
+}
 
 .header
 {
@@ -11,52 +27,52 @@ h2 { font-weight: bold; font-size: 1em }
     height: 2rem;
     background-color: #202020;
     color: #E2893B;
-    padding: 1em;
+    /* On wide screens, line up with the edges of .page */
+    padding: 1em max(var(--gutter), 50% - 40rem + var(--gutter));
     margin-bottom: 1rem;
 }
 
 .slogan
 {
-    margin: 0;
     color: #F6F8FA;
-    font-family: "Open Sans", 'Helvetica', sans-serif;
-    font-size: 1rem;
     line-height: 1.25;
     text-align: right;
+}
+
+.page
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 80rem;
+    margin: 0 auto;
 }
 
 .panel
 {
     border: 1px #D9DEE3 solid;
     border-radius: 6px;
-    margin: 20px;
-    padding: 0px;
+    margin: var(--gutter);
     background-color: white;
     overflow: hidden;
 }
 
-.panel .panel-title
+.panel-title
 {
     background-color: #F6F8FA;
     border-bottom: 1px #D9DEE3 solid;
     padding: 10px;
-    margin: 0;
 }
 
-.panel .panel-body
+.panel-body
 {
-    width: 100%;
-    background-color: white;
-    box-sizing: border-box;
-    border: none;
+    font-size: 0.9rem;
     padding: 10px;
     overflow: auto;
 }
 
-/* Same colour as Pure's buttons. Drawn inside, because .panel hides anything outside its edges */
-.panel .panel-body:focus-visible
+/* Drawn inside, because .panel hides anything outside its edges */
+.panel-body:focus-visible
 {
-    outline: 2px #005FCC solid;
     outline-offset: -2px;
     border-radius: 0 0 5px 5px;
 }
@@ -65,44 +81,53 @@ h2 { font-weight: bold; font-size: 1em }
 {
     font-family: "IBM Plex Mono",Consolas,Courier,monospace;
     font-size: 0.8rem;
-    height: 16rem;
-    width: 100%;
+    box-sizing: border-box;
+    height: max(16rem, 50vh);
 }
 
-.line-number {
-    vertical-align: top;
+textarea
+{
+    display: block;
+    width: 100%;
+    margin: 0;
+    border: none;
+    line-height: inherit;
+    resize: none; /*remove the resize handle on the bottom right*/
 }
+
+#output table { border-collapse: collapse; }
+
+.line-number { vertical-align: top; }
 
 .line-number::before
 {
     content: attr(data-line-number);
-    font-style: bold;
     padding-right: 20px;
     display: block;
     color: #506882;
     text-align: right;
-    min-width: 20px;
-}
-
-#output table {
-    border-collapse: collapse;
 }
 
 .binmark-button
 {
     color: white;
+    border: none;
     border-radius: 4px;
+    padding: 0.5em 1em;
+    font: inherit;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-    font-size: 1rem;
     background: #B35F1A;
+    cursor: pointer;
     float: right;
-    margin-right: 20px;
+    margin-right: var(--gutter);
 }
+
+.binmark-button:hover { background: #A15617; }
+.binmark-button:disabled { opacity: 0.4; pointer-events: none; }
 
 #bytes
 {
     float: right;
-    text-align: right;
     font-family: "Geneva", "Open Sans", sans-serif;
     font-size: 0.75rem;
     font-style: italic;
@@ -111,23 +136,7 @@ h2 { font-weight: bold; font-size: 1em }
 #error
 {
     font-weight: bold;
-    padding-left: 25px;
-}
-
-textarea
-{
-    box-sizing: border-box;
-    box-shadow: none;
-
-    border: none;
-    overflow: auto;
-
-    resize: none; /*remove the resize handle on the bottom right*/
-}
-
-#help, #implementations
-{
-    font-size: 0.9rem;
+    padding-left: calc(var(--gutter) + 5px);
 }
 
 #implementations ul
@@ -139,13 +148,10 @@ textarea
 
 .table
 {
-	border: 1px #C6C6C6 solid;
-	border-spacing: 0;
-	border-collapse: collapse;
-	font-size: 0.8rem;
-	line-height: 1.5;
-	word-wrap: break-word;
-	margin-top: 10px;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-top: 10px;
 }
 
 .table th, .table td
@@ -155,3 +161,23 @@ textarea
 }
 
 .table tbody tr:nth-child(odd) { background-color: #FAFAFA; }
+
+/* Tablets and phones: panels are stacked */
+@media (max-width: 63.99em)
+{
+    :root { --gutter: 10px; }
+    .page { grid-template-columns: 100%; }
+    .code { height: max(10rem, 30vh); }
+}
+
+/* Phones: 8 bytes per line */
+@media (max-width: 35.5em)
+{
+    #output td { display: block; width: 23ch; }
+}
+
+/* Phones, either way up: iOS zooms in on inputs with text smaller than 16px */
+@media (max-width: 35.5em), (max-height: 30em)
+{
+    #input { font-size: 16px; }
+}

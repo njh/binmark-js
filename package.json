@@ -8,8 +8,7 @@
     "build": "parcel build"
   },
   "dependencies": {
-    "binmark": "^2.0.0",
-    "purecss": "^3.0.0"
+    "binmark": "^2.0.0"
   },
   "devDependencies": {
     "buffer": "^5.7.1",
