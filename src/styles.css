@@ -4,11 +4,25 @@ h2 { font-weight: bold; font-size: 1em }
 
 .header
 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     height: 2rem;
     background-color: #202020;
     color: #E2893B;
     padding: 1em;
     margin-bottom: 1rem;
+}
+
+.slogan
+{
+    margin: 0;
+    color: #F6F8FA;
+    font-family: "Open Sans", 'Helvetica', sans-serif;
+    font-size: 1rem;
+    line-height: 1.25;
+    text-align: right;
 }
 
 .panel
