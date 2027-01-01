@@ -101,6 +101,7 @@ textarea
 }
 
 #output table { border-collapse: collapse; }
+#output span { white-space: nowrap; }
 
 .line-number { vertical-align: top; }
 
@@ -187,12 +188,6 @@ textarea
     :root { --gutter: 10px; }
     .page { grid-template-columns: 100%; }
     .code { height: max(10rem, 30vh); }
-}
-
-/* Phones: 8 bytes per line */
-@media (max-width: 35.5em)
-{
-    #output td { display: block; width: 23ch; }
 }
 
 /* Phones, either way up: iOS zooms in on inputs with text smaller than 16px */

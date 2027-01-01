@@ -15,11 +15,12 @@ function updateOutput () {
 
     // Each row is the offset in hex, followed by up to 16 bytes
     for (let i = 0; i < bytes.length; i += 16) {
-      const row = bytes.slice(i, i + 16)
+      const row = bytes.slice(i, i + 16).map(b => b.toString(16).padStart(2, '0'))
       const offset = i.toString(16).padStart(4, '0')
       table += '<tr>'
       table += `<th class="line-number" data-line-number="${offset}"></th>`
-      table += '<td>' + row.map(b => b.toString(16).padStart(2, '0')).join(' ') + '</td>'
+      // Two groups of 8 bytes, so that the second wraps if there isn't enough space
+      table += `<td><span>${row.slice(0, 8).join(' ')}</span> <span>${row.slice(8).join(' ')}</span></td>`
       table += '</tr>'
     }
     table += '</tbody></table>'
