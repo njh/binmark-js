@@ -77,6 +77,18 @@ inputElement.addEventListener('input', (event) => {
   }, 300)
 })
 
+// Tab types a tab character, instead of moving to the next control.
+// Pressing Escape first turns this off, so that keyboard users can still leave the box
+let escapePressed = false
+inputElement.addEventListener('keydown', (event) => {
+  if (event.key === 'Tab' && !event.shiftKey && !event.altKey && !escapePressed) {
+    event.preventDefault()
+    // Deprecated, but it is the only way to insert text without breaking undo
+    document.execCommand('insertText', false, '    ')
+  }
+  escapePressed = event.key === 'Escape'
+})
+
 // Display the result for the example that is already in the input box
 updateOutput()
 
