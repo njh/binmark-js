@@ -105,6 +105,7 @@ textarea
     resize: none; /*remove the resize handle on the bottom right*/
 }
 
+#output { container-type: inline-size; }
 #output table { border-collapse: collapse; }
 #output span { white-space: nowrap; }
 
@@ -117,6 +118,25 @@ textarea
     display: block;
     color: #506882;
     text-align: right;
+}
+
+#output .ascii { display: none; }
+
+/* Show the bytes as ASCII, when there is space beside 16 bytes of hex */
+@container (min-width: 46em)
+{
+    #output td { padding-right: 10px; }
+
+    #output .ascii
+    {
+        display: table-cell;
+        border-left: 1px #D9DEE3 solid;
+        padding-left: 10px;
+        color: #506882;
+        white-space: pre;
+        -webkit-user-select: none;
+        user-select: none; /* so that only the hex is copied */
+    }
 }
 
 .binmark-button
@@ -193,6 +213,12 @@ textarea
     color: #506882;
     font-size: 0.9rem;
     text-align: center;
+}
+
+/* Wide screens: make space for the ASCII in the result */
+@media (min-width: 78em)
+{
+    .page { grid-template-columns: 4fr 5fr; }
 }
 
 /* Tablets and phones: panels are stacked */
