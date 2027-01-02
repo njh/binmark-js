@@ -83,6 +83,42 @@ describe('testing parsing to an array of integers', () => {
     })
   })
 
+  describe('binary bytes', () => {
+    test('parsing binary bytes', () => {
+      expect(binmark.parse('%00000000 %00000001 %10000000 %10100101 %11111111')).toEqual([
+        0x00, 0x01, 0x80, 0xa5, 0xff
+      ])
+    })
+
+    test('parsing binary bytes with nothing between them', () => {
+      expect(binmark.parse('%00000001%00000010')).toEqual([0x01, 0x02])
+    })
+
+    test('parsing a binary byte followed by something that isn\'t a binary digit', () => {
+      expect(binmark.parse('%11110000FF %1111000023 %11110000-01 %11110000"A" %11110000.1 %11110000#')).toEqual([
+        0xf0, 0xff, 0xf0, 0x23, 0xf0, 0x01, 0xf0, 0x41, 0xf0, 0x01, 0xf0
+      ])
+    })
+
+    test.each(['%', '%Z', '%10', '%0000001', '%0000 0010', '%-00000001', '%0000000F'])('parsing a binary byte with too few digits: %j', (input) => {
+      expect(() => {
+        binmark.parse(input)
+      }).toThrow('binary byte has fewer than eight digits')
+    })
+
+    test.each(['%000000001', '%1111000001', '%0000001011110000'])('parsing a binary byte with too many digits: %j', (input) => {
+      expect(() => {
+        binmark.parse(input)
+      }).toThrow('binary byte has more than eight digits')
+    })
+
+    test.each(['%2', '%00000012'])('parsing a binary byte with a non-binary digit in it: %j', (input) => {
+      expect(() => {
+        binmark.parse(input)
+      }).toThrow('got non-binary digit in binary byte: 2')
+    })
+  })
+
   describe('8-bit decimal integers', () => {
     test('parsing positive decimal integers', () => {
       expect(binmark.parse('.0 .127 .128 .255')).toEqual([
@@ -166,8 +202,8 @@ describe('testing parsing to an array of integers', () => {
     })
 
     test('parsing a string containing characters that are special outside of a string', () => {
-      expect(binmark.parse('"#:-. \r\n"')).toEqual([
-        0x23, 0x3a, 0x2d, 0x2e, 0x20, 0x0d, 0x0a
+      expect(binmark.parse('"#%:-. \r\n"')).toEqual([
+        0x23, 0x25, 0x3a, 0x2d, 0x2e, 0x20, 0x0d, 0x0a
       ])
     })
 
@@ -264,6 +300,9 @@ describe('parse error positions', () => {
     ['Z', 1, 1],
     ['# comment\r\n  0Z', 2, 4],
     ['00\r\rF', 3, 2],
+    ['01\n02 %0000 0010', 2, 4],
+    ['00 %000000001', 1, 4],
+    ['00 %00000012', 1, 12],
     ['.42 .Z', 1, 6],
     ['00\n.', 2, 2],
     ['.42 .256 ', 1, 5],

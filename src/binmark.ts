@@ -59,6 +59,10 @@ function isDecimalChar (c: string): boolean {
   return (code >= 0x30 && code <= 0x39)
 }
 
+function isBinaryChar (c: string): boolean {
+  return c === '0' || c === '1'
+}
+
 function isOctalChar (c: string): boolean {
   const code = c.charCodeAt(0)
   return (code >= 0x30 && code <= 0x37)
@@ -87,6 +91,28 @@ function parseHexValue (chr: string, input: string, state: ParseState): number {
   }
 
   return (parseInt(chr, 16) << 4) + parseInt(chr2, 16)
+}
+
+function parseBinaryValue (input: string, state: ParseState): number {
+  const start = state.pos - 1
+  let digits = ''
+
+  while (state.pos < input.length && isBinaryChar(input[state.pos])) {
+    digits += input[state.pos++]
+  }
+
+  if (digits.length > 8) {
+    throw parseError(input, start, 'binary byte has more than eight digits')
+  } else if (digits.length < 8) {
+    const next = input[state.pos]
+    if (next !== undefined && isDecimalChar(next)) {
+      throw parseError(input, state.pos, 'got non-binary digit in binary byte: ' + next)
+    } else {
+      throw parseError(input, start, 'binary byte has fewer than eight digits')
+    }
+  }
+
+  return parseInt(digits, 2)
 }
 
 function parseDecInteger (input: string, state: ParseState): number {
@@ -196,6 +222,9 @@ export function parse (input: string): number[] {
     } else if (isHexChar(chr)) {
       // Hex
       output.push(parseHexValue(chr, input, state))
+    } else if (chr === '%') {
+      // Binary
+      output.push(parseBinaryValue(input, state))
     } else if (chr === '.') {
       // 8-bit Decimal Integer
       output.push(parseDecInteger(input, state))
